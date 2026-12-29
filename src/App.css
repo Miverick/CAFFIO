@@ -1,0 +1,82 @@
+
+/* CAFFIO responsive layout fixes */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+#root,
+#root main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+span {
+  overflow-wrap: break-word;
+}
+
+body,
+nav,
+main,
+section,
+footer,
+article,
+button,
+input,
+select,
+textarea {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  #root main > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select {
+    max-width: 100%;
+  }
+}

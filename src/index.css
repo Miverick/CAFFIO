@@ -1,0 +1,129 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #35251e;
+  background: #faf8f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+
+  color-scheme: light;
+
+  --page-bg: #faf8f4;
+  --surface-bg: #ffffff;
+  --soft-bg: #f2ede6;
+  --border-color: #eee5da;
+  --text-primary: #35251e;
+  --text-secondary: #81766c;
+  --accent: #76533d;
+  --accent-hover: #5d402f;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --page-bg: #1c1714;
+  --surface-bg: #29211c;
+  --soft-bg: #352a23;
+  --border-color: #46372d;
+  --text-primary: #f3e9df;
+  --text-secondary: #b9a99b;
+  --accent: #c49a76;
+  --accent-hover: #d5ad89;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background: var(--page-bg);
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  font-family: 'Inter', sans-serif;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--page-bg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #d9c2ad;
+  color: #35251e;
+}
+
+.dark body {
+  color-scheme: dark;
+}
+
+.dark img {
+  opacity: 0.92;
+}
+
+.dark button,
+.dark a {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Responsive media */
+@media (max-width: 640px) {
+  html,
+  body,
+  #root {
+    max-width: 100%;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+}
