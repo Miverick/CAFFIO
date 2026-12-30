@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   Coffee,
@@ -8,8 +7,10 @@ import {
   Heart,
   ArrowUpRight,
   Moon,
-  Sun
+  Sun,
+  LogOut
 } from "lucide-react";
+import { useAuth } from "../auth/useAuth";
 
 function Navbar({
   favoritesCount = 0,
@@ -19,6 +20,7 @@ function Navbar({
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+  const { signOut } = useAuth();
 
   const links = [
     { name: "Home", href: "#home" },
@@ -94,6 +96,16 @@ function Navbar({
         <div className="hidden shrink-0 items-center gap-3 md:flex">
           <ThemeButton />
 
+          <button
+            type="button"
+            onClick={signOut}
+            aria-label="Sign out"
+            title="Sign out"
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${buttonBorder} ${accentText} ${hoverBg} transition`}
+          >
+            <LogOut size={18} />
+          </button>
+
           <a
             href="#explore"
             className="flex shrink-0 items-center gap-2 rounded-full bg-[#76533d] px-5 py-3 text-xs font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#5d402f] hover:shadow-lg hover:shadow-[#76533d]/15"
@@ -151,6 +163,15 @@ function Navbar({
               Find a Café
               <ArrowUpRight size={15} />
             </a>
+
+            <button
+              type="button"
+              onClick={signOut}
+              className={`flex items-center justify-center gap-2 rounded-xl border ${buttonBorder} px-5 py-4 text-sm font-semibold ${accentText}`}
+            >
+              <LogOut size={16} />
+              Sign out
+            </button>
           </div>
         </div>
       )}
